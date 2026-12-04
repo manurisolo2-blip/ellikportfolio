@@ -5,17 +5,6 @@ export interface NavSection {
   label: string;
 }
 
-export interface PainPoint {
-  code: string;
-  text: string;
-}
-
-export interface SystemPillar {
-  code: string;
-  title: string;
-  description: string;
-}
-
 export interface Mission {
   id: string;
   index: string;
@@ -75,9 +64,9 @@ export const ELLIK_CONFIG = {
 } as const;
 
 export const NAV_SECTIONS: NavSection[] = [
-  { id: "inicio", label: "Index" },
+  { id: "inicio", label: "Inicio" },
   { id: "problema", label: "El problema" },
-  { id: "proyectos", label: "Obra (04)" },
+  { id: "proyectos", label: "Obra" },
   { id: "servicios", label: "Qué hago" },
   { id: "contacto", label: "Contacto" },
 ];
@@ -98,46 +87,6 @@ export const NAV_SECTIONS_BY_LOCALE: Record<Locale, NavSection[]> = {
     { id: "contacto", label: "Contact" },
   ],
 };
-
-export const PAIN_POINTS: PainPoint[] = [
-  {
-    code: "01",
-    text: "Viernes a la noche con el WhatsApp colapsado de audios y pedidos anotados con errores.",
-  },
-  {
-    code: "02",
-    text: "Clientes que piden la carta, precios o talles por Instagram y se enfrían esperando respuesta.",
-  },
-  {
-    code: "03",
-    text: "Pagar comisiones altas en apps de delivery por clientes que ya conocen tu marca.",
-  },
-  {
-    code: "04",
-    text: "Páginas lentas o desactualizadas que se ven bien en computadora pero pierden ventas en el celular.",
-  },
-];
-
-export const SYSTEM_PILLARS: SystemPillar[] = [
-  {
-    code: "01",
-    title: "VELOCIDAD MÓVIL",
-    description:
-      "Carga inmediata en redes móviles para que ningún cliente abandone antes de ver tus productos.",
-  },
-  {
-    code: "02",
-    title: "AUTOGESTIÓN DE PEDIDO",
-    description:
-      "El cliente arma su carrito o consulta de talles solo y te llega un mensaje estructurado listo para confirmar.",
-  },
-  {
-    code: "03",
-    title: "CERO INTERMEDIARIOS",
-    description:
-      "Sin comisiones por venta ni plantillas pesadas. Código limpio a medida listo para escalar.",
-  },
-];
 
 export const MISSIONS: Mission[] = [
   {

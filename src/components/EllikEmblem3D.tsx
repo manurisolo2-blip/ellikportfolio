@@ -360,7 +360,7 @@ export function EllikEmblem3D({
     window.addEventListener("mousemove", handleMouseMove, { passive: true });
     window.addEventListener("blur", handleMouseReset);
 
-    const clock = new THREE.Clock();
+    let last = performance.now();
     let elapsed = 0;
     let swayTime = 0;
     let speedMult = 1;
@@ -372,7 +372,9 @@ export function EllikEmblem3D({
       rafId = 0;
       if (document.hidden || !isIntersecting) return;
 
-      const dt = Math.min(clock.getDelta(), 0.05);
+      const now = performance.now();
+      const dt = Math.min((now - last) / 1000, 0.05);
+      last = now;
       elapsed += dt;
 
       const extRef = externalScrollRef.current;
@@ -425,7 +427,7 @@ export function EllikEmblem3D({
         return;
       }
       if (!rafId && !document.hidden && isIntersecting) {
-        clock.getDelta();
+        last = performance.now();
         rafId = window.requestAnimationFrame(animate);
       }
     };

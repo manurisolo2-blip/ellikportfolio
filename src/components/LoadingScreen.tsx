@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
 import { useHydratedReducedMotion } from "@/lib/fluidPhysics";
+import { lockScroll } from "@/lib/scrollLock";
 import {
   ELLIK_LOGO_RIBBON_A,
   ELLIK_LOGO_RIBBON_B,
@@ -24,15 +25,9 @@ export function LoadingScreen() {
   const [isDone, setIsDone] = useState<boolean>(false);
 
   useEffect(() => {
-    const previousOverflow = document.body.style.overflow;
-    if (!isDone) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = previousOverflow;
-    }
-    return () => {
-      document.body.style.overflow = previousOverflow;
-    };
+    if (isDone) return;
+    const unlock = lockScroll();
+    return unlock;
   }, [isDone]);
 
   useEffect(() => {

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   AnimatePresence,
   LayoutGroup,
@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 import {
   ELLIK_CONFIG,
+  INVESTMENT_PLANS_BY_LOCALE,
   RUBRO_COPY,
   type BusinessCategory,
 } from "@/data/ellikData";
@@ -32,6 +33,7 @@ import {
   triggerHaptic,
   useHydratedReducedMotion,
 } from "@/lib/fluidPhysics";
+import { lockScroll } from "@/lib/scrollLock";
 
 interface ContactDrawerProps {
   isOpen: boolean;
@@ -315,6 +317,20 @@ export function ContactDrawer({
     }
   }, [isOpen, initialRubro, initialPlan, dragOffset]);
 
+  const displayPlan = useMemo(() => {
+    if (!selectedPlan) return "";
+    const matchedCode =
+      INVESTMENT_PLANS_BY_LOCALE.es.find((p) => p.fullTitle === selectedPlan)
+        ?.code ??
+      INVESTMENT_PLANS_BY_LOCALE.en.find((p) => p.fullTitle === selectedPlan)
+        ?.code;
+    if (!matchedCode) return selectedPlan;
+    return (
+      INVESTMENT_PLANS_BY_LOCALE[locale].find((p) => p.code === matchedCode)
+        ?.fullTitle ?? selectedPlan
+    );
+  }, [selectedPlan, locale]);
+
   useEffect(() => {
     if (!isOpen) return;
 
@@ -325,12 +341,11 @@ export function ContactDrawer({
     };
 
     window.addEventListener("keydown", handleKeyDown);
-    const originalOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    const unlock = lockScroll();
 
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
-      document.body.style.overflow = originalOverflow;
+      unlock();
     };
   }, [isOpen, onClose]);
 
@@ -470,7 +485,7 @@ export function ContactDrawer({
         ? [
             `Hola ELLIK, te escribo desde la web para coordinar un diagnóstico.`,
             `- Rubro: ${rubroLabel}`,
-            selectedPlan ? `- Modalidad de interés: ${selectedPlan}` : null,
+            displayPlan ? `- Modalidad de interés: ${displayPlan}` : null,
             name.trim() ? `- Nombre: ${name.trim()}` : null,
             businessAndCity.trim()
               ? `- Negocio y ciudad: ${businessAndCity.trim()}`
@@ -482,7 +497,7 @@ export function ContactDrawer({
         : [
             `Hi ELLIK, I'm reaching out from your website to schedule a review.`,
             `- Category: ${rubroLabel}`,
-            selectedPlan ? `- Interested option: ${selectedPlan}` : null,
+            displayPlan ? `- Interested option: ${displayPlan}` : null,
             name.trim() ? `- Name: ${name.trim()}` : null,
             businessAndCity.trim()
               ? `- Business & city: ${businessAndCity.trim()}`
@@ -664,7 +679,7 @@ export function ContactDrawer({
                         />
                         <span className="truncate">
                           {locale === "es" ? "Modalidad" : "Option"}:{" "}
-                          {selectedPlan}
+                          {displayPlan}
                         </span>
                         <button
                           type="button"

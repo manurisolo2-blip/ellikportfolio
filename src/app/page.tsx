@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useCallback, useState } from "react";
 import { LoadingScreen } from "@/components/LoadingScreen";
 import { OrbitalBackground } from "@/components/OrbitalBackground";
 import { FixedFrameNav } from "@/components/FixedFrameNav";
@@ -31,6 +31,10 @@ export default function HomePage() {
     setSelectedPlan(preset?.plan ?? "");
     setDrawerOpen(true);
   };
+
+  const handleCloseDrawer = useCallback(() => {
+    setDrawerOpen(false);
+  }, []);
 
   return (
     <div className="relative min-h-screen bg-[var(--bg-void)] text-[var(--text-primary)]">
@@ -64,7 +68,7 @@ export default function HomePage() {
 
       <ContactDrawer
         isOpen={drawerOpen}
-        onClose={() => setDrawerOpen(false)}
+        onClose={handleCloseDrawer}
         initialRubro={selectedRubro}
         initialPlan={selectedPlan}
       />

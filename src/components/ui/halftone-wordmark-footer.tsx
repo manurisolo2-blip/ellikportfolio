@@ -551,7 +551,12 @@ export default function HalftoneWordmarkFooter({
   }, [key]);
 
   const toTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    const l = window.__ellikLenis;
+    if (l) {
+      l.scrollTo(0, { duration: 1.05 });
+    } else {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
   };
 
   return (

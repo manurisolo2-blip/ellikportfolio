@@ -3,6 +3,7 @@
 import React, { useEffect } from "react";
 import Lenis from "lenis";
 import { MotionConfig, cancelFrame, frame } from "framer-motion";
+import { isScrollLocked } from "@/lib/scrollLock";
 
 declare global {
   interface Window {
@@ -26,9 +27,13 @@ export function SmoothScroll({ children }: SmoothScrollProps) {
       touchMultiplier: 1.25,
       smoothWheel: true,
       syncTouch: false,
+      anchors: true,
     });
 
     window.__ellikLenis = lenis;
+    if (isScrollLocked()) {
+      lenis.stop();
+    }
 
     let isRunning = false;
 

@@ -9,7 +9,7 @@ import {
   useTransform,
 } from "framer-motion";
 import { MISSIONS, MISSIONS_BY_LOCALE } from "@/data/ellikData";
-import { useLanguage } from "@/context/LanguageContext";
+import { useLanguage, type Locale } from "@/context/LanguageContext";
 import {
   APPLE_SPRING_SNAPPY,
   triggerHaptic,
@@ -24,34 +24,34 @@ const MISSIONS_SCOPED_CSS = `
 `;
 
 interface ProjectCardVisualMeta {
-  title: string;
-  shortCategory: string;
+  title: Record<Locale, string>;
+  shortCategory: Record<Locale, string>;
   glow: string;
   accent: string;
 }
 
 const PROJECT_CARD_META: Record<string, ProjectCardVisualMeta> = {
   "mojo-grille": {
-    title: "Mojo\nGrille",
-    shortCategory: "Gastronomía",
+    title: { es: "Mojo\nGrille", en: "Mojo\nGrille" },
+    shortCategory: { es: "Gastronomía", en: "Hospitality" },
     glow: "#E06D3B",
     accent: "#F4A261",
   },
   dopamine: {
-    title: "Dopamine\nStreetwear",
-    shortCategory: "E-Commerce",
+    title: { es: "Dopamine\nStreetwear", en: "Dopamine\nStreetwear" },
+    shortCategory: { es: "E-Commerce", en: "E-Commerce" },
     glow: "#C4CDD5",
     accent: "#F4F1EA",
   },
   "lung-yai": {
-    title: "Lung Yai\nThai Tapas",
-    shortCategory: "Michelin, Miami",
+    title: { es: "Lung Yai\nThai Tapas", en: "Lung Yai\nThai Tapas" },
+    shortCategory: { es: "Michelin, Miami", en: "Michelin, Miami" },
     glow: "#C84B31",
     accent: "#E07A5F",
   },
   "deportistas-rio3": {
-    title: "Capital del\nDeportista",
-    shortCategory: "Institucional",
+    title: { es: "Capital del\nDeportista", en: "Sports\nCapital" },
+    shortCategory: { es: "Institucional", en: "Institutional" },
     glow: "#3B82A6",
     accent: "#7FB3D5",
   },
@@ -121,26 +121,21 @@ export function MissionsSection() {
   }, []);
 
   const cards = useMemo<WarpCard[]>(() => {
-    return MISSIONS.map((mission) => {
-      const meta = PROJECT_CARD_META[mission.id] ?? {
-        title: mission.shortTitle,
-        shortCategory: mission.category,
-        glow: "#F4F1EA",
-        accent: "#F4F1EA",
-      };
+    return missions.map((mission) => {
+      const meta = PROJECT_CARD_META[mission.id];
 
       return {
-        title: meta.title,
-        category: meta.shortCategory,
+        title: meta ? meta.title[locale] : mission.shortTitle,
+        category: meta ? meta.shortCategory[locale] : mission.category,
         tag: mission.index,
         image: mission.secondaryImage,
         hideOverlay: true,
         href: mission.liveUrl,
-        glow: meta.glow,
-        accent: meta.accent,
+        glow: meta?.glow ?? "#F4F1EA",
+        accent: meta?.accent ?? "#F4F1EA",
       };
     });
-  }, []);
+  }, [missions, locale]);
 
   const handleIndexChange = useCallback(
     (nextIndex: number) => {

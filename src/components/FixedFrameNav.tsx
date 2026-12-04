@@ -408,7 +408,7 @@ export function FixedFrameNav({ onOpenDrawer }: FixedFrameNavProps) {
           onClick={() => onOpenDrawer()}
           className="inline-flex min-h-[44px] items-center border border-white/35 bg-transparent px-2.5 sm:px-4 py-2.5 font-sans font-medium text-[10px] sm:text-[11px] tracking-[0.08em] sm:tracking-[0.18em] uppercase text-white whitespace-nowrap transition-colors duration-200 hover:border-white"
         >
-          {locale === "es" ? "INICIAR CONTACTO ↗" : "START PROJECT ↗"}
+          {locale === "es" ? "INICIAR CONTACTO ↗" : "GET IN TOUCH ↗"}
         </MagneticButton>
       </div>
 
