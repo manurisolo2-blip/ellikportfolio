@@ -46,7 +46,7 @@ export function FinalCtaSection({ onOpenDrawer }: FinalCtaSectionProps) {
           }
           accent={locale === "es" ? "pedidos?" : "orders?"}
           toneVariant="warm"
-          className="text-[clamp(2.5rem,5.5vw,4.75rem)] font-medium leading-[1.14] tracking-[-0.005em] max-w-5xl"
+          className="text-[clamp(2.5rem,5.5vw,4.75rem)] font-medium leading-[1.0] tracking-[-0.03em] max-w-5xl"
         />
 
         <motion.p

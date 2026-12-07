@@ -138,7 +138,7 @@ function ActionNotch({
         style={{ background: ground }}
       >
         <span className="flex flex-col leading-tight">
-          <span className="font-display font-semibold text-[#050505] text-[16.5px] sm:text-[19px] tracking-[0.005em] [word-spacing:0.08em] leading-tight whitespace-nowrap">
+          <span className="font-display font-semibold text-[#050505] text-[16.5px] sm:text-[19px] tracking-[-0.01em] [word-spacing:0.04em] leading-tight whitespace-nowrap">
             {item.ctaLabel}
           </span>
           <span className="font-sans font-medium text-[#3F3F46] text-[12px] sm:text-[13px] leading-snug whitespace-nowrap">
@@ -223,7 +223,7 @@ function DeckCard({
     <motion.article
       data-deck-card={index}
       aria-label={`${item.name}: ${item.summary}`}
-      className="col-start-1 row-start-1 mt-[2svh] lg:mt-[3svh] w-full max-w-[1100px] origin-[50%_25%] will-change-transform"
+      className="col-start-1 row-start-1 mt-[2svh] lg:mt-[4svh] w-full max-w-[1100px] origin-[50%_25%] will-change-transform"
       style={{
         zIndex: index + 1,
         transformOrigin: "50% 25%",
@@ -233,7 +233,7 @@ function DeckCard({
       <div
         data-cursor="action"
         onClick={handleAction}
-        className="ellik-deck-card group/card relative grid w-full grid-cols-1 grid-rows-[auto_1fr] lg:grid-cols-12 lg:grid-rows-1 h-[555px] sm:h-[570px] lg:h-[min(76svh,570px)] overflow-hidden cursor-pointer select-none text-[#F4F1EA] border border-white/[0.15] border-t-white/[0.24] shadow-[0_40px_80px_-30px_rgba(0,0,0,0.55)]"
+        className="ellik-deck-card group/card relative grid w-full grid-cols-1 grid-rows-[auto_1fr] lg:grid-cols-12 lg:grid-rows-1 h-[555px] sm:h-[570px] lg:h-[min(68svh,560px)] overflow-hidden cursor-pointer select-none text-[#F4F1EA] border border-white/[0.15] border-t-white/[0.24] shadow-[0_40px_80px_-30px_rgba(0,0,0,0.55)]"
         style={{ backgroundColor: item.surfaceBg }}
       >
         {/* Lomo superior clickable cuando la tarjeta está apilada detrás */}
@@ -254,7 +254,7 @@ function DeckCard({
           className="absolute inset-x-0 top-0 z-30 h-[36px] px-5 sm:px-9 lg:px-12 flex items-center justify-between border-b border-white/[0.12] text-left transition-[background-color,transform] duration-100 hover:bg-white/[0.04] active:scale-[0.99] outline-none"
         >
           <span className="flex items-baseline gap-2 min-w-0 truncate">
-            <span className="font-display font-medium text-[13px] sm:text-[14.5px] tracking-[0.01em] [word-spacing:0.1em] text-[var(--accent-signal)] shrink-0">
+            <span className="font-display font-medium text-[13px] sm:text-[14.5px] tracking-[-0.01em] text-[var(--accent-signal)] shrink-0">
               {item.index}
             </span>
             <span className="font-sans text-[11px] text-white/45 shrink-0">
@@ -263,7 +263,7 @@ function DeckCard({
             <span aria-hidden="true" className="text-white/25 shrink-0">
               —
             </span>
-            <span className="font-display font-medium text-[13px] sm:text-[14.5px] tracking-[0.01em] [word-spacing:0.1em] text-[#F4F1EA] truncate">
+            <span className="font-display font-medium text-[13px] sm:text-[14.5px] tracking-[-0.01em] text-[#F4F1EA] truncate">
               {item.name}
             </span>
           </span>
@@ -273,7 +273,7 @@ function DeckCard({
         </motion.button>
 
         {/* Columna izquierda (5/12): Lámina editorial mate sin cajas ni divisores internos */}
-        <div className="relative z-[5] lg:col-span-5 p-4 sm:p-7 lg:p-6 xl:p-9 flex flex-col justify-between min-w-0">
+        <div className="relative z-[5] lg:col-span-5 p-4 sm:p-7 lg:p-7 xl:p-9 flex flex-col justify-between min-w-0">
           <div className="flex items-center gap-3 min-w-0">
             <span className="font-display font-semibold text-[22px] sm:text-[28px] xl:text-[30px] leading-none tracking-[-0.02em] text-[var(--accent-signal)] shrink-0">
               {item.index}
@@ -288,7 +288,7 @@ function DeckCard({
           </div>
 
           <div className="my-2 sm:my-0">
-            <h3 className="font-display font-semibold text-[26px] sm:text-[38px] lg:text-[34px] xl:text-[44px] leading-[1.06] tracking-[-0.005em] [word-spacing:0.09em] text-white">
+            <h3 className="font-display font-semibold text-[26px] sm:text-[38px] lg:text-[38px] xl:text-[45px] leading-[0.98] tracking-[-0.022em] [word-spacing:0.04em] text-white">
               {item.name}
             </h3>
 
@@ -320,7 +320,7 @@ function DeckCard({
               <p className="font-sans font-medium text-[10px] uppercase tracking-[0.16em] text-white/45">
                 {labels.estimatedTime}
               </p>
-              <p className="font-display font-medium text-[15px] sm:text-[18px] lg:text-[16px] xl:text-[19px] leading-[1.18] tracking-[0.01em] [word-spacing:0.1em] text-[#F4F1EA] mt-0.5">
+              <p className="font-display font-medium text-[15px] sm:text-[18px] lg:text-[17px] xl:text-[20px] leading-tight tracking-[-0.01em] text-[#F4F1EA] mt-0.5">
                 {item.estimatedTime}
               </p>
             </div>
@@ -329,7 +329,7 @@ function DeckCard({
               <p className="font-sans font-medium text-[10px] uppercase tracking-[0.16em] text-white/45">
                 {labels.focus}
               </p>
-              <p className="font-display font-medium text-[15px] sm:text-[18px] lg:text-[16px] xl:text-[19px] leading-[1.18] tracking-[0.01em] [word-spacing:0.1em] text-[#F4F1EA] mt-0.5">
+              <p className="font-display font-medium text-[15px] sm:text-[18px] lg:text-[17px] xl:text-[20px] leading-tight tracking-[-0.01em] text-[#F4F1EA] mt-0.5">
                 {item.focus}
               </p>
             </div>

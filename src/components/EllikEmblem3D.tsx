@@ -408,14 +408,18 @@ export function EllikEmblem3D({
       const swayX = Math.sin(swayTime * 0.55) * 0.14 * swayAmp;
       const swayY = Math.cos(swayTime * 0.45) * 0.22 * swayAmp;
 
+      const tiltFactor = 1 - Math.exp(-3.2 * dt);
+      const rotZFactor = 1 - Math.exp(-4.2 * dt);
+
       emblemGroup.rotation.x +=
-        (swayX + targetMouseTiltX - emblemGroup.rotation.x) * 0.045;
+        (swayX + targetMouseTiltX - emblemGroup.rotation.x) * tiltFactor;
       emblemGroup.rotation.y +=
-        (swayY + targetMouseTiltY - emblemGroup.rotation.y) * 0.045;
+        (swayY + targetMouseTiltY - emblemGroup.rotation.y) * tiltFactor;
 
       const targetRotZ =
         clampedScroll * 0.45 + boostMix * Math.sin(swayTime * 0.9) * 0.06;
-      emblemGroup.rotation.z += (targetRotZ - emblemGroup.rotation.z) * 0.06;
+      emblemGroup.rotation.z +=
+        (targetRotZ - emblemGroup.rotation.z) * rotZFactor;
 
       renderer.render(scene, camera);
       rafId = window.requestAnimationFrame(animate);

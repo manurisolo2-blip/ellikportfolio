@@ -194,15 +194,11 @@ const HWF_CSS = `
 }
 .hwf-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (min-width: 1024px) {
-  .hwf-top { padding-right: 112px; }
-  .hwf-rule { margin-right: 112px; }
-}
-@media (max-width: 1023px) {
-  .hwf-top { padding-top: 84px; }
+  .hwf-rule { margin-right: 104px; }
 }
 @media (max-width: 720px) {
-  .hwf-root { height: 680px !important; }
-  .hwf-top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); row-gap: 12px; padding-top: 76px; font-size: 10px; }
+  .hwf-root { height: 740px !important; }
+  .hwf-top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); row-gap: 12px; font-size: 10px; }
   .hwf-brand { grid-column: 1 / -1; }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -210,7 +210,7 @@ export function MissionsSection() {
 
           {/* Encabezado compacto dentro del escenario fullscreen */}
           <header className="relative z-20 shrink-0 flex items-center justify-between gap-3 sm:gap-4 border-b border-white/10 bg-[#050505]/95 pt-[76px] lg:pt-[92px] pb-3.5 md:pb-4 px-5 sm:pl-28 sm:pr-10 lg:pl-32 lg:pr-28 xl:pl-36 xl:pr-32">
-            <h2 className="font-display text-[21px] sm:text-3xl md:text-4xl font-semibold tracking-[0.005em] [word-spacing:0.1em] text-white leading-[1.08] whitespace-nowrap">
+            <h2 className="font-display text-[21px] sm:text-3xl md:text-4xl font-semibold tracking-[-0.015em] [word-spacing:0.06em] text-white leading-none whitespace-nowrap">
               {locale === "es" ? "Obra reciente." : "Selected work."}
             </h2>
 
@@ -344,7 +344,7 @@ export function MissionsSection() {
                       </span>
                     </div>
 
-                    <h3 className="font-display font-medium text-2xl sm:text-3xl tracking-[0.005em] [word-spacing:0.08em] text-white leading-tight mb-2">
+                    <h3 className="font-display font-medium text-2xl sm:text-3xl tracking-[-0.01em] [word-spacing:0.06em] text-white leading-tight mb-2">
                       {activeMission.title}
                     </h3>
 

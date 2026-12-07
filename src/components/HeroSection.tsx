@@ -255,6 +255,7 @@ export function HeroSection({ onOpenDrawer }: HeroSectionProps) {
   const baseSpeedFactorRef = useRef<number>(1);
   const targetSpeedFactorRef = useRef<number>(1);
   const scrollProgressRef = useRef<number>(0);
+  const smoothScrollRef = useRef<number>(0);
   const hoveredIndexRef = useRef<number | null>(null);
 
   const isDraggingRef = useRef<boolean>(false);
@@ -329,15 +330,16 @@ export function HeroSection({ onOpenDrawer }: HeroSectionProps) {
 
     const updateDimensions = () => {
       const vw = window.innerWidth;
+      const hScale = Math.min(1, window.innerHeight / 760);
       if (vw < 640) {
-        radiusZRef.current = 124;
-        yScaleRef.current = 0.48;
+        radiusZRef.current = 124 * hScale;
+        yScaleRef.current = 0.48 * hScale;
       } else if (vw < 1024) {
-        radiusZRef.current = 245;
-        yScaleRef.current = 0.78;
+        radiusZRef.current = 245 * hScale;
+        yScaleRef.current = 0.78 * hScale;
       } else {
-        radiusZRef.current = 345;
-        yScaleRef.current = 1;
+        radiusZRef.current = 345 * hScale;
+        yScaleRef.current = 1 * hScale;
       }
     };
 
@@ -425,14 +427,18 @@ export function HeroSection({ onOpenDrawer }: HeroSectionProps) {
   useAnimationFrame((_, delta) => {
     if (document.hidden || !isInViewRef.current) return;
     const dt = Math.min(delta, 50) / 1000;
-    const scrollP = scrollProgressRef.current;
+    smoothScrollRef.current +=
+      (scrollProgressRef.current - smoothScrollRef.current) *
+      (1 - Math.exp(-10 * dt));
+    const scrollP = smoothScrollRef.current;
 
     baseSpeedFactorRef.current +=
-      (targetSpeedFactorRef.current - baseSpeedFactorRef.current) * 0.08;
+      (targetSpeedFactorRef.current - baseSpeedFactorRef.current) *
+      (1 - Math.exp(-5.5 * dt));
 
     if (!isDraggingRef.current) {
       orbitAngleRef.current += angularVelocityRef.current * dt;
-      angularVelocityRef.current *= Math.exp(-dt * 2.8);
+      angularVelocityRef.current *= Math.exp(-dt * 2.2);
       if (Math.abs(angularVelocityRef.current) < 0.25) {
         angularVelocityRef.current = 0;
       }
@@ -583,7 +589,7 @@ export function HeroSection({ onOpenDrawer }: HeroSectionProps) {
     <section
       ref={sectionRef}
       id="inicio"
-      className="relative min-h-screen overflow-x-clip flex flex-col justify-between pt-16 pb-24 lg:pt-20 lg:pb-14"
+      className="relative min-h-screen overflow-x-clip flex flex-col justify-between pt-16 pb-24 lg:pt-20 lg:pb-14 [@media(max-height:660px)]:pt-14 [@media(max-height:660px)]:pb-5"
     >
       {/* Portal de Dispersión Radial 3D controlada por scroll */}
       <div className="my-auto w-full">
@@ -595,7 +601,7 @@ export function HeroSection({ onOpenDrawer }: HeroSectionProps) {
           onPointerLeave={handleStagePointerLeave}
           onPointerDown={handleStagePointerDown}
           style={{ perspective: "1000px" }}
-          className={`relative flex w-full min-h-[420px] sm:min-h-[560px] md:min-h-[660px] items-center justify-center touch-pan-y select-none ${
+          className={`relative flex w-full min-h-[min(420px,62svh)] sm:min-h-[min(560px,68svh)] md:min-h-[min(660px,74svh)] [@media(max-height:660px)]:min-h-[54svh] items-center justify-center touch-pan-y select-none ${
             isDraggingOrbit ? "cursor-grabbing" : "cursor-grab"
           }`}
         >
@@ -604,7 +610,7 @@ export function HeroSection({ onOpenDrawer }: HeroSectionProps) {
               rotateX: reducedMotion ? 0 : cameraRotateX,
               rotateY: reducedMotion ? 0 : cameraRotateY,
             }}
-            className="preserve-3d pointer-events-none relative flex h-[400px] sm:h-[540px] md:h-[640px] w-full items-center justify-center"
+            className="preserve-3d pointer-events-none relative flex h-[min(400px,60svh)] sm:h-[min(540px,66svh)] md:h-[min(640px,72svh)] [@media(max-height:660px)]:h-[52svh] w-full items-center justify-center"
           >
             {/* A. EL SOL DEL SISTEMA: EMBLEMA 3D WEBGL EN PLANO CENTRAL (zIndex: 10, Z=0) */}
             <motion.div
@@ -619,17 +625,17 @@ export function HeroSection({ onOpenDrawer }: HeroSectionProps) {
               <EllikEmblem3D
                 boost={isDraggingOrbit}
                 scrollProgressRef={scrollProgressRef}
-                className="-mb-6 sm:-mb-8 md:-mb-12"
+                className="-mb-6 sm:-mb-8 md:-mb-12 [@media(max-height:660px)]:-mb-4 !h-[min(260px,42svh)] !w-[min(260px,42svh)] sm:!h-[min(280px,44svh)] sm:!w-[min(280px,44svh)] md:!h-[min(400px,46svh)] md:!w-[min(400px,46svh)] [@media(max-height:660px)]:!h-[33svh] [@media(max-height:660px)]:!w-[33svh]"
               />
 
               <h1
-                className="font-display font-semibold uppercase tracking-[0.14em] text-[#FFFFFF] pl-[0.14em] leading-[0.95] drop-shadow-[0_10px_40px_rgba(0,0,0,0.85)]"
-                style={{ fontSize: "clamp(4.1rem, 11.5vw, 9.6rem)" }}
+                className="font-display font-semibold uppercase tracking-[0.14em] text-[#FFFFFF] pl-[0.14em] leading-[0.88] drop-shadow-[0_10px_40px_rgba(0,0,0,0.85)] [@media(max-height:660px)]:!text-[clamp(2.8rem,13svh,5rem)]"
+                style={{ fontSize: "clamp(3.2rem, min(11.5vw, 17svh), 9.6rem)" }}
               >
                 ELLIK
               </h1>
 
-              <p className="mt-4 font-display font-normal not-italic text-lg sm:text-xl md:text-2xl tracking-[0.04em] text-[#F4F1EA]/85 drop-shadow-[0_4px_24px_rgba(0,0,0,0.9)]">
+              <p className="mt-3 [@media(max-height:660px)]:mt-2 font-display font-normal not-italic text-lg sm:text-xl md:text-2xl [@media(max-height:660px)]:text-base tracking-[0.04em] text-[#F4F1EA]/85 drop-shadow-[0_4px_24px_rgba(0,0,0,0.9)]">
                 {locale === "es"
                   ? "Tu negocio en órbita."
                   : "Your business in orbit."}
@@ -681,7 +687,7 @@ export function HeroSection({ onOpenDrawer }: HeroSectionProps) {
                     zIndex: initialFrame.zIndex,
                     opacity: initialFrame.opacity,
                   }}
-                  className="pointer-events-auto absolute w-[195px] sm:w-[275px] md:w-[335px] lg:w-[375px] aspect-[16/10] cursor-pointer will-change-transform focus:outline-none"
+                  className="pointer-events-auto absolute w-[min(195px,46svh)] sm:w-[min(275px,50svh)] md:w-[min(335px,52svh)] lg:w-[min(375px,54svh)] aspect-[16/10] cursor-pointer will-change-transform focus:outline-none"
                 >
                   <div
                     className={`relative h-full w-full shadow-[0_24px_60px_rgba(0,0,0,0.82)] transition-[outline-color,transform] duration-150 ease-out active:scale-[0.985] ${
@@ -741,7 +747,7 @@ export function HeroSection({ onOpenDrawer }: HeroSectionProps) {
 
         <MagneticButton
           onClick={() => onOpenDrawer()}
-          className="mt-7 inline-flex min-h-[44px] items-center border border-[rgba(255,255,255,0.28)] bg-transparent px-7 py-3.5 font-sans text-sm font-medium tracking-[0.02em] text-[#FFFFFF] transition-colors duration-200 hover:border-[#FFFFFF]"
+          className="mt-7 [@media(max-height:660px)]:mt-3 inline-flex min-h-[44px] items-center border border-[rgba(255,255,255,0.28)] bg-transparent px-7 py-3.5 [@media(max-height:660px)]:py-2.5 font-sans text-sm font-medium tracking-[0.02em] text-[#FFFFFF] transition-colors duration-200 hover:border-[#FFFFFF]"
         >
           {locale === "es"
             ? "Hablemos de tu web ↗"

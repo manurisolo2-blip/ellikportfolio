@@ -226,7 +226,7 @@ export function AnimatedHeading({
       {prefixWords.map((word, index) => (
         <span
           key={`prefix-${index}`}
-          className="relative z-10 inline-block overflow-hidden align-bottom pb-[0.06em] mr-[0.3em]"
+          className="relative z-10 inline-block overflow-hidden align-bottom pb-[0.08em] mr-[0.26em]"
         >
           <motion.span
             variants={reducedMotion ? reducedWordVariants : wordRevealVariants}
@@ -239,8 +239,8 @@ export function AnimatedHeading({
       {accentWords.map((word, index) => (
         <span
           key={`accent-${index}`}
-          className={`relative z-10 inline-block overflow-hidden align-bottom pb-[0.06em] ${
-            index < accentWords.length - 1 ? "mr-[0.3em]" : ""
+          className={`relative z-10 inline-block overflow-hidden align-bottom pb-[0.08em] ${
+            index < accentWords.length - 1 ? "mr-[0.26em]" : ""
           }`}
         >
           <motion.span
