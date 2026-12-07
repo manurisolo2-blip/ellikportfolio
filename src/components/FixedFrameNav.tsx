@@ -121,18 +121,14 @@ export function FixedFrameNav({ onOpenDrawer }: FixedFrameNavProps) {
 
   const syncLightTone = useCallback(() => {
     if (typeof window === "undefined") return;
-    const serviciosBounds = sectionBoundsRef.current.find(
-      (b) => b.id === "servicios"
-    );
-    if (!serviciosBounds) return;
-    const scrollY = window.scrollY;
-    const sTop = serviciosBounds.top - scrollY;
-    const sBottom = serviciosBounds.bottom - scrollY;
+    const el = document.getElementById("servicios");
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
     const zoneY =
       window.innerWidth >= 1024
         ? window.innerHeight * 0.5
         : window.innerHeight - 44;
-    const overLight = sTop <= zoneY && sBottom >= zoneY;
+    const overLight = rect.top <= zoneY && rect.bottom >= zoneY;
     setIsOverLightSection((prev) => (prev === overLight ? prev : overLight));
   }, []);
 

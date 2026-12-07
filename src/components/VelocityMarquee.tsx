@@ -106,7 +106,7 @@ export function VelocityMarquee() {
                 {marqueeItems.map((item, itemIdx) => (
                   <span
                     key={`${copyIdx}-${repeatIdx}-${itemIdx}`}
-                    className="inline-flex items-center gap-14 md:gap-20 font-display text-4xl md:text-6xl font-medium uppercase tracking-[-0.02em] text-white/90 whitespace-nowrap pr-14 md:pr-20"
+                    className="inline-flex items-center gap-14 md:gap-20 font-display text-4xl md:text-6xl font-medium uppercase tracking-[0.015em] [word-spacing:0.14em] text-white/90 whitespace-nowrap pr-14 md:pr-20"
                   >
                     <span>{item}</span>
                     <span

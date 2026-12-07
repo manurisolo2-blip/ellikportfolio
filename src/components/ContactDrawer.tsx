@@ -629,7 +629,7 @@ export function ContactDrawer({
                     <div className="flex items-start justify-between gap-4">
                       <h2
                         id="contact-drawer-title"
-                        className="font-display font-semibold text-[32px] sm:text-[36px] leading-[1.03] tracking-[-0.02em] [word-spacing:0.04em]"
+                        className="font-display font-semibold text-[32px] sm:text-[36px] leading-[1.1] tracking-[0.0em] [word-spacing:0.08em]"
                       >
                         {locale === "es" ? (
                           <>

@@ -33,8 +33,8 @@ const DECK_VISUAL_META: Record<
   "01": {
     id: "pedidos-carta",
     eyebrow: {
-      es: "GASTRONOMÍA — PEDIDOS A WHATSAPP",
-      en: "HOSPITALITY — WHATSAPP ORDERS",
+      es: "GASTRONOMÍA — WHATSAPP",
+      en: "HOSPITALITY — WHATSAPP",
     },
     image: "/previews/mojo-desktop.webp",
     surfaceBg: "#0B0B0D",
@@ -52,8 +52,8 @@ const DECK_VISUAL_META: Record<
   "02": {
     id: "catalogo-tienda",
     eyebrow: {
-      es: "INDUMENTARIA — VENTA DESDE EL CELULAR",
-      en: "APPAREL — MOBILE STOREFRONT",
+      es: "INDUMENTARIA — TIENDA",
+      en: "APPAREL — STOREFRONT",
     },
     image: "/previews/dopamine-desktop.webp",
     surfaceBg: "#121215",
@@ -187,7 +187,7 @@ export function InvestmentSection({ onOpenDrawer }: InvestmentSectionProps) {
               initial={{ opacity: 0, y: 20 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-              className="font-display font-semibold text-[clamp(2.4rem,5vw,4.4rem)] leading-[0.96] tracking-[-0.03em] text-[#050505] max-w-3xl"
+              className="font-display font-semibold text-[clamp(2.4rem,5vw,4.4rem)] leading-[1.06] tracking-[-0.005em] [word-spacing:0.1em] text-[#050505] max-w-3xl"
             >
               {locale === "es"
                 ? "Tres formas de trabajar juntos."

@@ -623,13 +623,13 @@ export function HeroSection({ onOpenDrawer }: HeroSectionProps) {
               />
 
               <h1
-                className="font-display font-semibold uppercase tracking-[0.14em] text-[#FFFFFF] pl-[0.14em] leading-[0.88] drop-shadow-[0_10px_40px_rgba(0,0,0,0.85)]"
+                className="font-display font-semibold uppercase tracking-[0.14em] text-[#FFFFFF] pl-[0.14em] leading-[0.95] drop-shadow-[0_10px_40px_rgba(0,0,0,0.85)]"
                 style={{ fontSize: "clamp(4.1rem, 11.5vw, 9.6rem)" }}
               >
                 ELLIK
               </h1>
 
-              <p className="mt-3 font-display font-normal not-italic text-lg sm:text-xl md:text-2xl tracking-[0.04em] text-[#F4F1EA]/85 drop-shadow-[0_4px_24px_rgba(0,0,0,0.9)]">
+              <p className="mt-4 font-display font-normal not-italic text-lg sm:text-xl md:text-2xl tracking-[0.04em] text-[#F4F1EA]/85 drop-shadow-[0_4px_24px_rgba(0,0,0,0.9)]">
                 {locale === "es"
                   ? "Tu negocio en órbita."
                   : "Your business in orbit."}

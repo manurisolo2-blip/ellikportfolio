@@ -505,14 +505,14 @@ export function ProblemSequenceSection() {
         className="relative z-10 w-full bg-[#050505]/92 py-24 px-6 sm:px-10 lg:px-24 xl:px-28"
       >
         <div className="mx-auto max-w-[1160px] text-center">
-          <p className="font-sans font-normal uppercase tracking-[-0.02em] leading-[1.04] text-[clamp(1.45rem,3.2vw,2.9rem)] text-white/95">
+          <p className="font-sans font-normal uppercase tracking-[-0.02em] leading-[1.1] text-[clamp(1.45rem,3.2vw,2.9rem)] text-white/95">
             {fixedLines[0]}
             <br />
             {fixedLines[1]}
             <br />
             {fixedLines[2]}
           </p>
-          <p className="mt-3 sm:mt-4 md:mt-5 font-display font-semibold uppercase tracking-[0.03em] leading-[1.06] text-[clamp(1.55rem,3.4vw,3.1rem)] text-[#F4F1EA]">
+          <p className="mt-3 sm:mt-4 md:mt-5 font-display font-semibold uppercase tracking-[0.03em] leading-[1.12] text-[clamp(1.55rem,3.4vw,3.1rem)] text-[#F4F1EA]">
             {locale === "es"
               ? "TIENE UN PROBLEMA DE CONVERSIÓN."
               : "THEY HAVE A CONVERSION PROBLEM."}
@@ -535,7 +535,7 @@ export function ProblemSequenceSection() {
             ))}
           </div>
 
-          <p className="mt-16 font-sans font-normal uppercase tracking-[-0.02em] leading-[1.06] text-[clamp(1.9rem,4.6vw,3.9rem)] text-white">
+          <p className="mt-16 font-sans font-normal uppercase tracking-[-0.02em] leading-[1.12] text-[clamp(1.9rem,4.6vw,3.9rem)] text-white">
             {locale === "es" ? "¿TE ESTÁ PASANDO " : "IS THIS HAPPENING "}
             <span className="font-display font-semibold text-[#F4F1EA]">
               {locale === "es" ? "ESTO HOY?" : "RIGHT NOW?"}
@@ -560,8 +560,8 @@ export function ProblemSequenceSection() {
             act4Visible ? "opacity-100" : "opacity-0"
           }`}
         >
-          <p className="font-sans font-normal uppercase tracking-[-0.02em] leading-[1.06] text-[clamp(1.9rem,4.6vw,3.9rem)] text-white">
-            <span className="flex flex-wrap items-baseline justify-center gap-x-[0.28em]">
+          <p className="font-sans font-normal uppercase tracking-[-0.02em] leading-[1.12] text-[clamp(1.9rem,4.6vw,3.9rem)] text-white">
+            <span className="flex flex-wrap items-baseline justify-center gap-x-[0.34em]">
               {act4Words.map((word, idx) =>
                 word.row !== 0 ? null : (
                   <span
@@ -579,8 +579,8 @@ export function ProblemSequenceSection() {
             </span>
           </p>
 
-          <p className="mt-2 md:mt-3 font-display font-semibold uppercase tracking-[0.03em] leading-[1.04] text-[clamp(2rem,4.8vw,4.1rem)] text-[#F4F1EA]">
-            <span className="flex flex-wrap items-baseline justify-center gap-x-[0.28em]">
+          <p className="mt-2 md:mt-3 font-display font-semibold uppercase tracking-[0.03em] leading-[1.1] text-[clamp(2rem,4.8vw,4.1rem)] text-[#F4F1EA]">
+            <span className="flex flex-wrap items-baseline justify-center gap-x-[0.34em]">
               {act4Words.map((word, idx) =>
                 word.row !== 1 ? null : (
                   <span
@@ -605,7 +605,7 @@ export function ProblemSequenceSection() {
           style={{ opacity: headlineOpacity }}
           className="relative z-10 flex w-full max-w-5xl flex-col items-center text-center"
         >
-          <p className="font-sans font-normal uppercase tracking-[-0.02em] leading-[1.04] text-[clamp(1.45rem,3.2vw,2.9rem)] text-white/95">
+          <p className="font-sans font-normal uppercase tracking-[-0.02em] leading-[1.1] text-[clamp(1.45rem,3.2vw,2.9rem)] text-white/95">
             {fixedLines[0]}
             <br />
             {fixedLines[1]}
@@ -619,12 +619,12 @@ export function ProblemSequenceSection() {
                 ? "Tiene un problema de conversión."
                 : "They have a conversion problem."
             }
-            className="mt-3 sm:mt-4 md:mt-5 font-display font-semibold uppercase tracking-[0.03em] leading-[1.06] text-[clamp(1.55rem,3.4vw,3.1rem)] text-[#F4F1EA]"
+            className="mt-3 sm:mt-4 md:mt-5 font-display font-semibold uppercase tracking-[0.03em] leading-[1.12] text-[clamp(1.55rem,3.4vw,3.1rem)] text-[#F4F1EA]"
           >
             {[0, 1].map((rowIdx) => (
               <span
                 key={rowIdx}
-                className="flex flex-wrap items-baseline justify-center gap-x-[0.3em]"
+                className="flex flex-wrap items-baseline justify-center gap-x-[0.34em]"
               >
                 {act1Words.map((word, idx) =>
                   word.row !== rowIdx ? null : (
